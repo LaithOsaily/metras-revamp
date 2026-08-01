@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* ============================================================
+   متراس — brand theme (mapped to Tailwind so bg-ink, text-gold-deep,
+   font-ar, border-line, etc. match the design system)
+   ============================================================ */
+@theme {
+  --color-paper: #f4f3ee;
+  --color-paper-2: #efece4;
+  --color-ink: #123338;
+  --color-ink-2: #1b4a50;
+  --color-ink-soft: #3d5b5f;
+  --color-gold: #c39a5f;
+  --color-gold-deep: #8a6534;
+  --color-muted: #5f6663;
+  --color-danger: #c0392b;
+  --color-line: rgba(18, 51, 56, 0.14);
+
+  --font-ar: var(--font-ibm-arabic), system-ui, sans-serif;
+  --font-serif: var(--font-unna), Georgia, serif;
+  --font-lat: var(--font-assistant), system-ui, sans-serif;
+
+  --spacing-wrap: 1320px;
+
+  /* vertical-rhythm scale: keep section/card spacing consistent everywhere */
+  --spacing-page-y: clamp(30px, 4vw, 56px); /* standalone route pages ([section], files, author, search, listen, brief…) */
+  --spacing-band-y: clamp(46px, 6vw, 78px); /* full-width homepage bands + related-articles band */
+  --spacing-card-gap: clamp(20px, 2.6vw, 36px); /* inter-card grid gap (hero strip, latest, related, section grids) */
+
+  /* category accents (AA-safe on paper) */
+  --color-cat-politics: #1b4a50;
+  --color-cat-society: #2c6446;
+  --color-cat-culture: #8a6534;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-ar);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* page container — matches the static site's .wrap */
+.wrap {
+  max-width: var(--spacing-wrap);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 4vw, 44px);
+  width: 100%;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-\[ticker_46s_linear_infinite\] { animation: none !important; }
+}
+
+/* ============================================================
+   Scroll-reveal (ported from the static site's .rv/.rv.in)
+   Elements start hidden; a client observer adds .in in view.
+   ============================================================ */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Reading-progress bar (scroll-driven, matches static .read-progress)
+   ============================================================ */
+.read-progress {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: var(--color-gold);
+  transform-origin: 100% 50%;
+  transform: scaleX(0);
+  z-index: 150;
+  animation: readgrow linear both;
+  animation-timeline: scroll(root);
+}
+@keyframes readgrow {
+  to { transform: scaleX(1); }
+}
+@supports not (animation-timeline: scroll()) {
+  .read-progress { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-progress { display: none; }
+}
+
+/* ============================================================
+   Article reading toolbar + share (ported from .readbar/.share)
+   ============================================================ */
+.readbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 6px;
+}
+.rb-group {
+  display: inline-flex;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.rb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  font-family: var(--font-ar);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.rb-group .rb-btn {
+  border: 0;
+  border-radius: 0;
+}
+.rb-group .rb-a.small {
+  border-inline-end: 1px solid var(--color-line);
+}
+.rb-btn svg { width: 18px; height: 18px; }
+.rb-btn:hover { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.rb-btn.is-active { background: var(--color-gold-deep); color: #fff; border-color: var(--color-gold-deep); }
+
+.share-row { display: inline-flex; gap: 8px; }
+.share-row a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.share-row a svg { width: 17px; height: 17px; }
+.share-row a:hover { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); transform: translateY(-2px); }
+.share-row a.copied { background: var(--color-gold-deep); color: #fff; border-color: var(--color-gold-deep); }
