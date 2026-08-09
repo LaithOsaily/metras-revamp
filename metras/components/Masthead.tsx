@@ -46,6 +46,7 @@ export function Masthead() {
   }, [menuOpen]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-[100] border-b border-line bg-paper/85 backdrop-blur-md backdrop-saturate-150 transition-shadow duration-300 ${
         shrunk ? "shadow-[0_10px_30px_-22px_rgba(18,51,56,.55)]" : ""
@@ -122,6 +123,7 @@ export function Masthead() {
           </span>
         </button>
       </div>
+    </header>
 
       {/* mobile full-screen overlay menu */}
       {menuOpen && (
@@ -172,6 +174,6 @@ export function Masthead() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }
