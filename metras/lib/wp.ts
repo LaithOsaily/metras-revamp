@@ -73,6 +73,7 @@ async function wpFetch<T>(path: string, revalidate = 300): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
     headers: { "User-Agent": UA },
     next: { revalidate },
+    signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) throw new Error(`WP ${res.status} for ${path}`);
   return res.json() as Promise<T>;
@@ -174,17 +175,20 @@ async function loadUncached(): Promise<Article[]> {
     `/posts?per_page=${ARTICLE_LIMIT}&_embed=wp:featuredmedia,wp:term&orderby=date&order=desc`
   );
   /* eslint-enable @typescript-eslint/no-explicit-any */
-  const articles = await mapPool(posts, 12, normalize);
+  const articles = await mapPool(posts, 6, normalize);
   return articles.filter((a) => a.body.length > 0);
 }
 
-/** The latest ARTICLE_LIMIT articles, normalized + author-enriched. Memoized. */
+/** The latest ARTICLE_LIMIT articles, normalized + author-enriched. Memoized.
+    Fails soft: if metras.co is unreachable, returns [] and retries next call so a
+    CMS hiccup never crashes a build or a page render (ISR refills on next pass). */
 export function loadArticles(): Promise<Article[]> {
   if (cached && Date.now() - cachedAt < TTL) return cached;
   cachedAt = Date.now();
   cached = loadUncached().catch((e) => {
+    console.error("[wp] loadArticles failed:", e instanceof Error ? e.message : e);
     cached = null; // allow retry on next call
-    throw e;
+    return [];
   });
   return cached;
 }

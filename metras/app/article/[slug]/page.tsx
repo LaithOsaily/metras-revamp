@@ -17,9 +17,10 @@ import { Avatar } from "@/components/Avatar";
 
 export const revalidate = 300;
 
-// Pre-render the latest handful; the rest render on-demand via ISR (dynamicParams).
+// Render on-demand + ISR (don't fetch the live CMS at build time). Any slug is
+// generated on first request and cached; see `revalidate` above.
 export async function generateStaticParams() {
-  return (await getAllArticleSlugs()).slice(0, 24).map((slug) => ({ slug }));
+  return [];
 }
 
 export async function generateMetadata({
