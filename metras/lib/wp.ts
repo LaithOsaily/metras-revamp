@@ -16,7 +16,7 @@ import type { Article, CategorySlug } from "./types";
 const BASE = "https://metras.co/wp-json/wp/v2";
 const UA =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
-const ARTICLE_LIMIT = 100;
+const ARTICLE_LIMIT = 50;
 
 // WP category id → our section. Anything else falls back to "files".
 const CAT_MAP: Record<number, CategorySlug> = { 29: "politics", 32: "society", 198: "culture" };
@@ -73,7 +73,7 @@ async function wpFetch<T>(path: string, revalidate = 300): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
     headers: { "User-Agent": UA },
     next: { revalidate },
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(45000),
   });
   if (!res.ok) throw new Error(`WP ${res.status} for ${path}`);
   return res.json() as Promise<T>;

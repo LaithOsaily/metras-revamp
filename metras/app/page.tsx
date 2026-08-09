@@ -44,6 +44,17 @@ export default async function HomePage() {
     ]);
   const nameOf = (slug: string) => authors.find((a: Author) => a.slug === slug)?.name ?? "متراس";
 
+  // Resilience: if the live CMS is momentarily unreachable, render a valid page
+  // instead of crashing. ISR refills on the next successful fetch.
+  if (!featured) {
+    return (
+      <div className="wrap py-band-y text-center">
+        <h1 className="text-[clamp(24px,3vw,34px)] font-bold text-ink">المحتوى قيد التحديث</h1>
+        <p className="mt-3 text-muted">تعذّر جلب المواد من متراس حالياً — يُرجى تحديث الصفحة بعد قليل.</p>
+      </div>
+    );
+  }
+
   // hero secondary strip = 4 recent non-featured stories
   const strip = (await getArticles({ limit: 5 }))
     .filter((a) => a.slug !== featured.slug)
