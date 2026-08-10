@@ -36,6 +36,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden; /* iOS Safari: clip horizontal overflow at the root, not just body */
   }
   body {
     background: var(--color-paper);
@@ -45,6 +46,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    max-width: 100%;
   }
   ::selection {
     background: var(--color-gold);

@@ -28,18 +28,18 @@ export default async function ListenPage() {
 
       <div className="grid items-start gap-[clamp(28px,4vw,56px)] lg:grid-cols-[1fr_1fr]">
         {/* player + CTA */}
-        <div className="lg:sticky lg:top-24">
-          <div className="overflow-hidden rounded-[6px] shadow-[0_20px_54px_-30px_rgba(18,51,56,.5)]">
+        <div className="min-w-0 lg:sticky lg:top-24">
+          <div className="max-w-full overflow-hidden rounded-[6px] shadow-[0_20px_54px_-30px_rgba(18,51,56,.5)]">
             <iframe
               title="مشغّل ساوندكلاود — اسمع متراس"
-              width="100%"
               height="300"
               scrolling="no"
               frameBorder="no"
               loading="lazy"
               allow="autoplay; encrypted-media"
               src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F1247833084&color=%238a6534&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true"
-              className="block"
+              className="block border-0"
+              style={{ width: "1px", minWidth: "100%" }}
             />
           </div>
           <p className="mt-3 text-[13.5px] text-muted">تُشغَّل الحلقات عبر مشغّل ساوندكلاود الرسمي لمتراس.</p>
@@ -66,7 +66,7 @@ export default async function ListenPage() {
             <h2 className="text-[22px] font-bold text-ink">الحلقات</h2>
             <span className="font-lat text-[13px] text-muted">{episodes.length} حلقات</span>
           </div>
-          <ul className="flex flex-col">
+          <ul className="flex min-w-0 flex-col">
             {episodes.map((ep) => (
               <li key={ep.number}>
                 <a

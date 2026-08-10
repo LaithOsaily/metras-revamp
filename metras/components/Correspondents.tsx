@@ -19,7 +19,7 @@ export function Correspondents({ items }: { items: { author: Author; latest: Art
             >
               <div className="flex items-center gap-3.5">
                 <Avatar name={author.name} src={author.avatar} size={52} />
-                <div>
+                <div className="min-w-0">
                   <div className="text-[16px] font-bold text-ink">{author.name}</div>
                   <div className="mt-0.5 font-ar text-[12.5px] text-gold-deep">{author.role}</div>
                 </div>

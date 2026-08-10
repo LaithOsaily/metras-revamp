@@ -25,18 +25,18 @@ export function ListenBand({ episodes }: { episodes: AudioEpisode[] }) {
 
         <div className="grid items-start gap-[clamp(28px,4vw,56px)] lg:grid-cols-[1.02fr_.98fr]">
           {/* SoundCloud player */}
-          <div>
-            <div className="overflow-hidden rounded-[6px] shadow-[0_20px_54px_-30px_rgba(0,0,0,.75)]">
+          <div className="min-w-0">
+            <div className="max-w-full overflow-hidden rounded-[6px] shadow-[0_20px_54px_-30px_rgba(0,0,0,.75)]">
               <iframe
                 title="مشغّل ساوندكلاود — اسمع متراس"
-                width="100%"
                 height="166"
                 scrolling="no"
                 frameBorder="no"
                 loading="lazy"
                 allow="autoplay; encrypted-media"
                 src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F1247833084&color=%238a6534&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"
-                className="block"
+                className="block border-0"
+                style={{ width: "1px", minWidth: "100%" }}
               />
             </div>
             <Link
@@ -48,7 +48,7 @@ export function ListenBand({ episodes }: { episodes: AudioEpisode[] }) {
           </div>
 
           {/* episode list */}
-          <ul className="flex flex-col gap-0.5">
+          <ul className="flex min-w-0 flex-col gap-0.5">
             {episodes.map((ep) => (
               <li key={ep.number}>
                 <a
